@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ujian Basa Bali Kelas 8 Semester 1</title>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --accent: #2563eb;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #334155;
+            --correct: #16a34a;
+            --wrong: #dc2626;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: var(--primary);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            margin: 0 0 8px 0;
+            font-size: 1.8rem;
+        }
+
+        .header p {
+            margin: 0;
+            opacity: 0.8;
+            font-size: 0.95rem;
+        }
+
+        #result-card {
+            display: none;
+            background: #eff6ff;
+            border: 2px solid var(--accent);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        #result-card h2 {
+            margin: 0 0 10px 0;
+            color: var(--accent);
+        }
+
+        .q-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .q-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .badge {
+            background: #e2e8f0;
+            color: #475569;
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 4px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .q-text {
+            font-weight: 600;
+            font-size: 1.05rem;
+            color: #0f172a;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option:hover {
+            background: #f1f5f9;
+        }
+
+        .option input {
+            margin-right: 12px;
+            accent-color: var(--accent);
+        }
+
+        .btn-submit {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 24px;
+        }
+
+        .btn-submit:hover {
+            background: #1d4ed8;
+        }
+
+        /* Result Styles */
+        .option.correct {
+            background-color: #dcfce7 !important;
+            border-color: var(--correct) !important;
+            color: #14532d;
+            font-weight: 600;
+        }
+
+        .option.wrong {
+            background-color: #fee2e2 !important;
+            border-color: var(--wrong) !important;
+            color: #7f1d1d;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Ujian Basa Bali Kelas 8 Semester 1</h1>
+        <p>Materi: Satua Bali, Aksara Bali, Sor Singgih Basa, & Konsep Budaya Lokal</p>
+    </div>
+
+    <div id="result-card">
+        <h2>Hasil Ujian</h2>
+        <p id="score-text" style="font-size: 1.5rem; font-weight: bold; margin: 5px 0;"></p>
+        <p id="feedback-text"></p>
+    </div>
+
+    <form id="quiz-form">
+        <!-- SOAL SATUA BALI -->
+        <div class="q-card">
+            <div class="q-header"><span class="badge">Satua Bali</span></div>
+            <div class="q-text">1. Satua Bali sane ceritane nganggén tokoh-tokoh buron nanging mrasidang mabaos sakadi manusa kawastanin satua...</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q1" value="A"> A. Mitos</label>
+                <label class="option"><input type="radio" name="q1" value="B"> B. Tantri / Fabel</label>
+                <label class="option"><input type="radio" name="q1" value="C"> C. Legenda</label>
+                <label class="option"><input type="radio" name="q1" value="D"> D. Babad</label>
+            </div>
+        </div>
+
+        <div class="q-card">
+            <div class="q-header"><span class="badge">Satua Bali</span></div>
+            <div class="q-text">2. Ring satua "Men Sugih tekén Men Tiwas", tokoh Men Sugih madué solah...</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q2" value="A"> A. Welas asih lan demen matulung</label>
+                <label class="option"><input type="radio" name="q2" value="B"> B. Loba, serakah, lan iriatim</label>
+                <label class="option"><input type="radio" name="q2" value="C"> C. Polos lan jujur</label>
+                <label class="option"><input type="radio" name="q2" value="D"> D. Siteng lan purun</label>
+            </div>
+        </div>
+
+        <div class="q-card">
+            <div class="q-header"><span class="badge">Satua Bali</span></div>
+            <div class="q-text">3. Tokoh utama ring satua "I Siap Selem" sane kauber olih Meng Basang Selem inggih punika...</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q3" value="A"> A. I Tuung Kuning</label>
+                <label class="option"><input type="radio" name="q3" value="B"> B. I Siap Selem lan pianak-pianakne</label>
+                <label class="option"><input type="radio" name="q3" value="C"> C. Men Tiwas</label>
+                <label class="option"><input type="radio" name="q3" value="D"> D. I Kakua</label>
+            </div>
+        </div>
+
+        <div class="q-card">
+            <div class="q-header"><span class="badge">Satua Bali</span></div>
+            <div class="q-text">4. Unsur intrinsik sane ngeniang indik genah lan galah pamargin cerita ring satua kawastanin...</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q4" value="A"> A. Tema</label>
+                <label class="option"><input type="radio" name="q4" value="B"> B. Amanat</label>
+                <label class="option"><input type="radio" name="q4" value="C"> C. Latar / Setting</label>
+                <label class="option"><input type="radio" name="q4" value="D"> D. Alur</label>
+            </div>
+        </div>
+
+        <div class="q-card">
+            <div class="q-header"><span class="badge">Satua Bali</span></div>
+            <div class="q-text">5. Piteket becik utawi pesan moral sane wénten ring Satua Bali matetujon antuk...</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q5" value="A"> A. Ngicenin pitutur budi pekerti ring pamace</label>
+                <label class="option"><input type="radio" name="q5" value="B"> B. Nginahang kasugihan penganggit</label>
+                <label class="option"><input type="radio" name="q5" value="C"> C. Ngelipur sane nenten wenten artine</label>
+                <label class="option"><input type="radio" name="q5" value="D"> D. Ngarusak tata krama mabaos</label>
+            </div>
+        </div>
+
+        <div class="q-card">
+            <div class="q-header"><span class="badge">Satua Bali</span></div>
+            <div class="q-text">6. Tokoh Ni Tuung Kuning ring satuannyane kateron-teron olih...</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q6" value="A"> A. Raksasa</label>
+                <label class="option"><input type="radio" name="q6" value="B"> B. Meng Basang Selem</label>
+                <label class="option"><input type="radio" name="q6" value="C"> C. Bikul</label>
+                <label class="option"><input type="radio" name="q6" value="D"> D. I Macan</label>
+            </div>
+        </div>
+
+        <div class="q-card">
+            <div class="q-header"><span class="badge">Satua Bali</span></div>
+            <div class="q-text">7. Satua Bali sane nyatayang indik asal-usul genah/wilayah kawastanin...</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q7" value="A"> A. Fabel</label>
+                <label class="option"><input type="radio" name="q7" value="B"> B. Legenda</label>
+                <label class="option"><input type="radio" name="q7" value="C"> C. Mitos</label>
+                <label class="option"><input type="radio" name="q7" value="D"> D. Romansa</label>
+            </div>
+        </div>
+
+        <!-- SOAL AKSARA BALI -->
+        <div class="q-card">
+            <div class="q-header"><span class="badge">Aksara Bali</span></div>
+            <div class="q-text">8. Akéh Aksara Wianjana (Aksara Bali lumrah) sane kaanggén nyurat Basa Bali inggih punika...</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q8" value="A"> A. 14 aksara</label>
+                <label class="option"><input type="radio" name="q8" value="B"> B. 18 aksara</label>
+                <label class="option"><input type="radio" name="q8" value="C"> C. 20 aksara</label>
+                <label class="option"><input type="radio" name="q8" value="D"> D. 22 aksara</label>
+            </div>
+        </div>
+
+        <div class="q-card">
+            <div class="q-header"><span class="badge">Aksara Bali</span></div>
+            <div class="q-text">9. Urutan aksara kapartama ring Aksara Wianjana (Hanacaraka) inggih punika aksara...</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q9" value="A"> A. Na</label>
+                <label class="option"><input type="radio" name="q9" value="B"> B. Ca</label>
+                <label class="option"><input type="radio" name="q9" value="C"> C. Ha</label>
+                <label class="option"><input type="radio" name="q9" value="D"> D. Ra</label>
+            </div>
+        </div>
+
+        <div class="q-card">
+            <div class="q-header"><span class="badge">Aksara Bali</span></div>
+            <div class="q-text">10. Pangangge suara sane mawasta "Ulu" ngawetuang suara vokal...</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q10" value="A"> A. A</label>
+                <label class="option"><input type="radio" name="q10" value="B"> B. I</label>
+                <label class="option"><input type="radio" name="q10" value="C"> C. U</label>
+                <label class="option"><input type="radio" name="q10" value="D"> D. E</label>
+            </div>
+        </div>
+
+        <div class="q-card">
+            <div class="q-header"><span class="badge">Aksara Bali</span></div>
+            <div class="q-text">11. Pangangge suara sane ngawetuang suara vokal "U" kawastanin...</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q11" value="A"> A. Suku</label>
+                <label class="option"><input type="radio" name="q11" value="B"> B. Taling</label>
+                <label class="option"><input type="radio" name="q11" value="C"> C. Tedung</label>
+                <label class="option"><input type="radio" name="q11" value="D"> D. Pepet</label>
+            </div>
+        </div>
+
+        <div class="q-card">
+            <div class="q-header"><span class="badge">Aksara Bali</span></div>
+            <div class="q-text">12. Pangangge tengenan "Cecek" kaanggén nyuratang suara tengenan...</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q12" value="A"> A. -h</label>
+                <label class="option"><input type="radio" name="q12" value="B"> B. -r</label>
+                <label class="option"><input type="radio" name="q12" value="C"> C. -ng</label>
+                <label class="option"><input type="radio" name="q12" value="D"> D. -m</label>
+            </div>
+        </div>
+
+        <div class="q-card">
+            <div class="q-header"><span class="badge">Aksara Bali</span></div>
+            <div class="q-text">13. Pangangge tengenan "Bisah" ngawetuang suara tengenan...</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q13" value="A"> A. -ng</label>
+                <label class="option"><input type="radio" name="q13" value="B"> B. -r</label>
+                <label class="option"><input type="radio" name="q13" value="C"> C. -h</label>
+                <label class="option"><input type="radio" name="q13" value="D"> D. -n</label>
+            </div>
+        </div>
+
+        <div class="q-card">
+            <div class="q-header"><span class="badge">Aksara Bali</span></div>
+            <div class="q-text">14. Pangangge tengenan "Surang" kaanggén nyurat suara tengenan...</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q14" value="A"> A. -r</label>
+                <label class="option"><input type="radio" name="q14" value="B"> B. -ng</label>
+                <label class="option"><input type="radio" name="q14" value="C"> C. -h</label>
+                <label class="option"><input type="radio" name="q14" value="D"> D. -s</label>
+            </div>
+        </div>
+
+        <div class="q-card">
+            <div class="q-header"><span class="badge">Aksara Bali</span></div>
+            <div class="q-text">15. Piranti nyurat Aksara Bali sane kaanggén ngapus suara vokal aksara ring panguntat kruna kawastanin...</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q15" value="A"> A. Gantungan</label>
+                <label class="option"><input type="radio" name="q15" value="B"> B. Gempelan</label>
+                <label class="option"><input type="radio" name="q15" value="C"> C. Adeg-adeg</label>
+                <label class="option"><input type="radio" name="q15" value="D"> D. Pangangge Suara</label>
+            </div>
+        </div>
+
+        <!-- SOAL SOR SINGGIH BASA BALI -->
+        <div class="q-card">
+            <div class="q-header"><span class="badge">Sor Singgih Basa</span></div>
+            <div class="q-text">16. Basa sane kaanggén ngasorang raga rikala mabaosan sareng sang sane kasinggiang kawastanin...</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q16" value="A"> A. Basa Alus Singgih</label>
+                <label class="option"><input type="radio" name="q16" value="B"> B. Basa Alus Sor</label>
+                <label class="option"><input type="radio" name="q16" value="C"> C. Basa Kasar</label>
+                <label class="option"><input type="radio" name="q16" value="D"> D. Basa Alus Madia</label>
+            </div>
+        </div>
+
+        <div class="q-card">
+            <div class="q-header"><span class="badge">Sor Singgih Basa</span></div>
+            <div class="q-text">17. Basa sane kaanggén nyinggiang sang sane katuju (orang yang dihormati) kawastanin...</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q17" value="A"> A. Basa Alus Singgih</label>
+                <label class="option"><input type="radio" name="q17" value="B"> B. Basa Alus Sor</label>
+                <label class="option"><input type="radio" name="q17" value="C"> C. Basa Alus Madia</label>
+                <label class="option"><input type="radio" name="q17" value="D"> D. Basa Kasar</label>
+            </div>
+        </div>
+
+        <div class="q-card">
+            <div class="q-header"><span class="badge">Sor Singgih Basa</span></div>
+            <div class="q-text">18. Kruna "Mangan" ring Basa Alus Singgih (kanggen Ida Raden/Anak Agung/Sulinggih) inggih punika...</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q18" value="A"> A. Neda</label>
+                <label class="option"><input type="radio" name="q18" value="B"> B. Ngrayun / Mabukti</label>
+                <label class="option"><input type="radio" name="q18" value="C"> C. Madaat</label>
+                <label class="option"><input type="radio" name="q18" value="D"> D. Pajeng</label>
+            </div>
+        </div>
+
+        <div class="q-card">
+            <div class="q-header"><span class="badge">Sor Singgih Basa</span></div>
+            <div class="q-text">19. Kruna "Seda" ring Basa Bali kaanggén antuk indik kapademan sang sane...</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q19" value="A"> A. Anak cerik biasa</label>
+                <label class="option"><input type="radio" name="q19" value="B"> B. Buron / Hewan</label>
+                <label class="option"><input type="radio" name="q19" value="C"> C. Sulinggih utawi Tri Wangsa (Anak kasinggiang)</label>
+                <label class="option"><input type="radio" name="q19" value="D"> D. Musuh</label>
+            </div>
+        </div>
+
+        <div class="q-card">
+            <div class="q-header"><span class="badge">Sor Singgih Basa</span></div>
+            <div class="q-text">20. "Titiang wawu ... saking peken." Kruna Basa Alus Sor sane patut ngisi titi sane kosong inggih punika...</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q20" value="A"> A. Budal</label>
+                <label class="option"><input type="radio" name="q20" value="B"> B. Mantuk</label>
+                <label class="option"><input type="radio" name="q20" value="C"> C. Mewali</label>
+                <label class="option"><input type="radio" name="q20" value="D"> D. Rawuh</label>
+            </div>
+        </div>
+
+        <div class="q-card">
+            <div class="q-header"><span class="badge">Sor Singgih Basa</span></div>
+            <div class="q-text">21. Kruna Basa Alus Singgih antuk kruna "Tidur" inggih punika...</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q21" value="A"> A. Sirep / Sare</label>
+                <label class="option"><input type="radio" name="q21" value="B"> B. Mesare</label>
+                <label class="option"><input type="radio" name="q21" value="C"> C. Merem</label>
+                <label class="option"><input type="radio" name="q21" value="D"> D. Medem</label>
+            </div>
+        </div>
+
+        <div class="q-card">
+            <div class="q-header"><span class="badge">Sor Singgih Basa</span></div>
+            <div class="q-text">22. Basa sane kaanggén mabebaosan biasa sareng timpal sane sampun akrab kawastanin...</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q22" value="A"> A. Basa Alus Singgih</label>
+                <label class="option"><input type="radio" name="q22" value="B"> B. Basa Alus Sor</label>
+                <label class="option"><input type="radio" name="q22" value="C"> C. Basa Andap / Lumrah</label>
+                <label class="option"><input type="radio" name="q22" value="D"> D. Basa Kasar</label>
+            </div>
+        </div>
+
+        <div class="q-card">
+            <div class="q-header"><span class="badge">Sor Singgih Basa</span></div>
+            <div class="q-text">23. Kruna "Sira" ring Basa Alus Bali tegesne...</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q23" value="A"> A. Apa</label>
+                <label class="option"><input type="radio" name="q23" value="B"> B. Siapa</label>
+                <label class="option"><input type="radio" name="q23" value="C"> C. Dimana</label>
+                <label class="option"><input type="radio" name="q23" value="D"> D. Mengapa</label>
+            </div>
+        </div>
+
+        <!-- SOAL KONSEP BUDAYA LOKAL -->
+        <div class="q-card">
+            <div class="q-header"><span class="badge">Budaya Lokal</span></div>
+            <div class="q-text">24. Konsep Tri Hita Karana ngemanggihan kasukertan lan katreptan. Tri Hita Karana tegesne...</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q24" value="A"> A. Tiga penyebab kebahagiaan</label>
+                <label class="option"><input type="radio" name="q24" value="B"> B. Tiga jenis upacara</label>
+                <label class="option"><input type="radio" name="q24" value="C"> C. Tiga tempat suci</label>
+                <label class="option"><input type="radio" name="q24" value="D"> D. Tiga perbuatan salah</label>
+            </div>
+        </div>
+
+        <div class="q-card">
+            <div class="q-header"><span class="badge">Budaya Lokal</span></div>
+            <div class="q-text">25. "Pawongan" ring ajaran Tri Hita Karana inggih punika hubungan harmonis majeng ring...</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q25" value="A"> A. Ida Sang Hyang Widhi Wasa</label>
+                <label class="option"><input type="radio" name="q25" value="B"> B. Sesama Manusa</label>
+                <label class="option"><input type="radio" name="q25" value="C"> C. Lingkungan / Alam</label>
+                <label class="option"><input type="radio" name="q25" value="D"> D. Para Pitara</label>
+            </div>
+        </div>
+
+        <div class="q-card">
+            <div class="q-header"><span class="badge">Budaya Lokal</span></div>
+            <div class="q-text">26. Hubungan sane harmonis majeng ring alam lan lingkungan sekitar kawastanin...</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q26" value="A"> A. Parahyangan</label>
+                <label class="option"><input type="radio" name="q26" value="B"> B. Pawongan</label>
+                <label class="option"><input type="radio" name="q26" value="C"> C. Palemahan</label>
+                <label class="option"><input type="radio" name="q26" value="D"> D. Purana</label>
+            </div>
+        </div>
+
+        <div class="q-card">
+            <div class="q-header"><span class="badge">Budaya Lokal</span></div>
+            <div class="q-text">27. Bagian Tri Kaya Parisudha sane tegesne "mikir utawi mapikayun sane becik" inggih punika...</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q27" value="A"> A. Manacika</label>
+                <label class="option"><input type="radio" name="q27" value="B"> B. Wacika</label>
+                <label class="option"><input type="radio" name="q27" value="C"> C. Kayika</label>
+                <label class="option"><input type="radio" name="q27" value="D"> D. Tri Kaya</label>
+            </div>
+        </div>
+
+        <div class="q-card">
+            <div class="q-header"><span class="badge">Budaya Lokal</span></div>
+            <div class="q-text">28. "Wacika" ring ajaran Tri Kaya Parisudha ngemu teges...</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q28" value="A"> A. Mapikayun sane becik</label>
+                <label class="option"><input type="radio" name="q28" value="B"> B. Mabaos utawi berkata sane becik</label>
+                <label class="option"><input type="radio" name="q28" value="C"> C. Malaksana / Berbuat sane becik</label>
+                <label class="option"><input type="radio" name="q28" value="D"> D. Nenten berpikiran jahat</label>
+            </div>
+        </div>
+
+        <div class="q-card">
+            <div class="q-header"><span class="badge">Budaya Lokal</span></div>
+            <div class="q-text">29. Sistem organisasi tradisional irigasi/pengairan pertanian ring Bali kawastanin...</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q29" value="A"> A. Banjar</label>
+                <label class="option"><input type="radio" name="q29" value="B"> B. Subak</label>
+                <label class="option"><input type="radio" name="q29" value="C"> C. Sekaa</label>
+                <label class="option"><input type="radio" name="q29" value="D"> D. Desa Adat</label>
+            </div>
+        </div>
+
+        <div class="q-card">
+            <div class="q-header"><span class="badge">Budaya Lokal</span></div>
+            <div class="q-text">30. Ungkapan "Tat Twam Asi" ring ajaran filosofi budaya Bali tegesne...</div>
+            <div class="options">
+                <label class="option"><input type="radio" name="q30" value="A"> A. IA adalah musuhmu</label>
+                <label class="option"><input type="radio" name="q30" value="B"> B. Kamu adalah itu (Aku adalah kamu)</label>
+                <label class="option"><input type="radio" name="q30" value="C"> C. Kita tidak pernah sama</label>
+                <label class="option"><input type="radio" name="q30" value="D"> D. Hormatilah orang tuamu</label>
+            </div>
+        </div>
+
+        <button type="button" class="btn-submit" onclick="checkAnswers()">Kirim & Cek Jawaban</button>
+    </form>
+</div>
+
+<script>
+    const correctAnswers = {
+        q1: 'B', q2: 'B', q3: 'B', q4: 'C', q5: 'A', q6: 'A', q7: 'B',
+        q8: 'B', q9: 'C', q10: 'B', q11: 'A', q12: 'C', q13: 'C', q14: 'A', q15: 'C',
+        q16: 'B', q17: 'A', q18: 'B', q19: 'C', q20: 'B', q21: 'A', q22: 'C', q23: 'B',
+        q24: 'A', q25: 'B', q26: 'C', q27: 'A', q28: 'B', q29: 'B', q30: 'B'
+    };
+
+    function checkAnswers() {
+        let score = 0;
+        const total = 30;
+
+        for (let i = 1; i <= total; i++) {
+            const qName = 'q' + i;
+            const selected = document.querySelector(`input[name="${qName}"]:checked`);
+            const options = document.querySelectorAll(`input[name="${qName}"]`);
+
+            options.forEach(opt => {
+                const label = opt.parentElement;
+                label.classList.remove('correct', 'wrong');
+
+                if (opt.value === correctAnswers[qName]) {
+                    label.classList.add('correct');
+                } else if (selected && opt === selected && selected.value !== correctAnswers[qName]) {
+                    label.classList.add('wrong');
+                }
+            });
+
+            if (selected && selected.value === correctAnswers[qName]) {
+                score++;
+            }
+        }
+
+        const finalScore = Math.round((score / total) * 100);
+        const resultCard = document.getElementById('result-card');
+        const scoreText = document.getElementById('score-text');
+        const feedbackText = document.getElementById('feedback-text');
+
+        resultCard.style.display = 'block';
+        scoreText.innerText = `Skor: ${finalScore} / 100 (${score} dari 30 Soal Benar)`;
+
+        if (finalScore >= 85) {
+            feedbackText.innerText = "Sangat Bagus! Sampun resep pisan indik Basa lan Budaya Bali.";
+        } else if (finalScore >= 70) {
+            feedbackText.innerText = "Bagus! Sampun ngawasin materi, durus ditingkatang malih.";
+        } else {
+            feedbackText.innerText = "Perlu mlajah malih! Malih wacen materine mangda siap ujian.";
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
